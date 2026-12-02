@@ -3,3 +3,7 @@ elm-stuff
 # elm-repl generated files
 repl-temp-*
 node_modules/
+
+
+#Ignore vscode AI rules
+.github/instructions/codacy.instructions.md

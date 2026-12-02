@@ -6,7 +6,7 @@ module Dropdown exposing
     , onOutsideClick, withContainerAttributes, withEmptyListElement
     , withFilterPlaceholder, withListAttributes, withOpenCloseButtons
     , withPromptElement, withSearchAttributes, withSelectAttributes
-    , Key(..), allowClose, clearText, close, closeAllowed, getFocusedId, getFocusedIndex, getListId, getText, open
+    , Key(..), allowClose, clearText, close, closeAllowed, getFocusedId, getFocusedIndex, getListId, getText, open, setText
     )
 
 {-| Elm UI Dropdown.
@@ -394,6 +394,11 @@ getFocusedIndex (State state) =
 getListId : State item -> String
 getListId (State state) =
     state.id ++ "-list"
+
+
+setText : String -> State item -> State item
+setText text (State state) =
+    State { state | filterText = text }
 
 
 {-| Sets the content of the Select, default is "-- Select --"
